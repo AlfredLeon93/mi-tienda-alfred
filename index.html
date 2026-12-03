@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Tienda Alfred</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="logo-inicio" style="cursor: pointer;">Mi Tienda Alfred</h1>
+    <div class="header-botones">
+      <button id="btn-abrir-historial" class="btn-historial-header">
+        📦 Mis Compras (<span id="contador-historial">0</span>)
+      </button>
+      <button id="btn-abrir-carrito" class="btn-carrito-header">
+        🛒 Carrito (<span id="contador-carrito">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- VISTA 1: Página Principal (Categorías) -->
+    <section id="vista-inicio">
+      <div class="hero-banner">
+        <h2>Bienvenido a Mi Tienda Alfred</h2>
+        <p>Explora nuestras categorías y arma tu carrito combinado</p>
+      </div>
+      
+      <h3 class="subtitulo-seccion">Selecciona una categoría</h3>
+      <div class="grid-categorias">
+        <div class="categoria-card" onclick="abrirCategoria('tecnologia')">
+          <span class="icono-cat">💻</span>
+          <h3>Tecnología</h3>
+          <p>Periféricos, monitores y audio</p>
+        </div>
+
+        <div class="categoria-card" onclick="abrirCategoria('electronica')">
+          <span class="icono-cat">🔌</span>
+          <h3>Electrónica</h3>
+          <p>Smartwatches, cámaras y gadgets</p>
+        </div>
+
+        <div class="categoria-card" onclick="abrirCategoria('belleza')">
+          <span class="icono-cat">✨</span>
+          <h3>Belleza</h3>
+          <p>Cuidado personal y estilo</p>
+        </div>
+
+        <div class="categoria-card" onclick="abrirCategoria('todos')">
+          <span class="icono-cat">🛍️</span>
+          <h3>Ver Todo</h3>
+          <p>Explora el catálogo completo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: Catálogo de Productos Filtrados -->
+    <section id="vista-productos" class="oculto">
+      <div class="barra-navegacion">
+        <button id="btn-volver" class="btn-volver">⬅ Volver a Categorías</button>
+        <h2 id="titulo-categoria">Productos</h2>
+      </div>
+      <div id="lista-productos" class="grid-productos"></div>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay oculto"></div>
+
+  <!-- Panel lateral del carrito -->
+  <aside id="panel-carrito" class="carrito-drawer">
+    <div class="carrito-header">
+      <h2>Tu Carrito</h2>
+      <button id="btn-cerrar-carrito" class="btn-cerrar">✖</button>
+    </div>
+    
+    <ul id="items-carrito"></ul>
+    
+    <div class="carrito-footer">
+      <p class="total">Total: $<span id="total-carrito">0</span></p>
+      <button id="btn-comprar" class="btn-exito">Finalizar Compra</button>
+      <button id="btn-vaciar" class="btn-peligro">Vaciar Carrito</button>
+    </div>
+  </aside>
+
+  <!-- Ventana modal del historial de compras -->
+  <div id="modal-historial" class="modal oculto">
+    <div class="modal-header">
+      <h2>Historial de Compras</h2>
+      <button id="btn-cerrar-historial" class="btn-cerrar">✖</button>
+    </div>
+    <div id="lista-historial" class="modal-body"></div>
+  </div>
+
+  <div id="notificacion" class="toast oculto">✅ Agregado al carrito</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
